@@ -3,7 +3,8 @@ const bodyParser = require('body-parser');
 
 const{ PORT } = require('./config/serverConfig');
 
-const CityRepository = require('./repository/city-repository');
+const ApiRoutes = require('./routes/index');
+
 
 const setupANdStartServer = async () => {
     const app = express();
@@ -11,11 +12,9 @@ const setupANdStartServer = async () => {
     app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: true }));
 
+    app.use('/api', ApiRoutes);
     app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}`);
-
-        const cityRepository = new CityRepository();
-        cityRepository.createCity({name: 'Mumbai'});
     });
 }
 
