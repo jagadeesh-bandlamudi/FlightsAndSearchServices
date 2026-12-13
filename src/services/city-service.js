@@ -1,7 +1,7 @@
-// for first commit we are doing simply just using the city-repository.js 
-// later it has more functionality to do it 
+// for first commit we are doing simply just using the city-repository.js
+// later it has more functionality to do it
 
-const { City } = require("../repository/index");
+const { CityRepository } = require("../repository/index");
 
 class CityService {
     constructor() {
@@ -14,7 +14,7 @@ class CityService {
             return city;
         } catch (error) {
             console.log("Something went wrong at service layer");
-            throw {error};
+            throw { error };
         }
     }
 
@@ -24,7 +24,17 @@ class CityService {
             return response;
         } catch (error) {
             console.log("Something went wrong at service layer");
-            throw {error};
+            throw { error };
+        }
+    }
+
+    async getCity(cityId) {
+        try {
+            const response = await this.cityRepository.getCity(cityId);
+            return response;
+        } catch (error) {
+            console.log("Something went wrong at service layer");
+            throw { error };
         }
     }
 
@@ -34,9 +44,11 @@ class CityService {
             return city;
         } catch (error) {
             console.log("Something went wrong at service layer");
-            throw {error};
+            throw { error };
         }
     }
 }
 
-module.exports = CityService;
+module.exports = {
+    CityService
+};
