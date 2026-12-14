@@ -1,8 +1,9 @@
- 
+// Exporting all services
 
-// it is for  exporting all the services so that we can use it in other files
-const {CityService} = require('./city-service');
+const { CityService } = require('./city-service');
+const FlightService = require('./flight-service');
 
 module.exports = {
-    CityService
+    CityService,
+    FlightService
 }
