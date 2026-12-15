@@ -1,6 +1,7 @@
 const express = require('express');
 const CityController = require('../../controllers/city-controller');
 const FlightController = require('../../controllers/flight-controller');
+const AirportController = require('../../controllers/airport-controller');
 // we are using express router to create routes for our application
 // this is for cleaner code purpose 
 // 
@@ -14,4 +15,9 @@ router.patch('/city/:id', CityController.update);
 
 router.post('/flight', FlightController.create);
 router.get('/flight', FlightController.getAll);
+
+
+router.post('/airport', AirportController.create);
+
+
 module.exports = router;
