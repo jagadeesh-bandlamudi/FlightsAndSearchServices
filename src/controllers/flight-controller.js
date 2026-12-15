@@ -3,6 +3,9 @@ const { FlightService } = require('../services/index');
 const flightService = new FlightService();
 
 const create = async (req, res) => {
+
+    // we will get the flight details from the request body and then we will pass it to the flight service to create a new flight
+    // that means only these should accept others not accepted 
     try {
         let flightRequestData = {
             flightNumber: req.body.flightNumber,
