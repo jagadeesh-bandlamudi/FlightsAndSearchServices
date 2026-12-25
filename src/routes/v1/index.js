@@ -16,8 +16,10 @@ router.get('/city', CityController.getAll);
 router.patch('/city/:id', CityController.update);
 
 router.post('/flight', FlightMiddleware.validateCreateFlight, FlightController.create);
-router.get('/flight', FlightController.getAll);
 
+router.get('/flight', FlightController.getAll);
+router.get('/flight/:id',FlightController.get)
+router.patch('/flight/:id',FlightController.update)
 
 router.post('/airport', AirportController.create);
 
